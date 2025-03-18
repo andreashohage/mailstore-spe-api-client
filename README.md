@@ -1,0 +1,1 @@
+# mailstore-spe-api-client

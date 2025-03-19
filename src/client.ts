@@ -1,11 +1,9 @@
-import { $Fetch, ofetch } from "ofetch";
-import { CreateLicenseRequestResponse, FindInstancesResponse } from "./types";
-
-// createLicenseRequest() {
-//   return this.fetch("/invoke/CreateLicenseRequest", {
-//     method: "POST",
-//   });
-// }
+import { type $Fetch, ofetch } from "ofetch";
+import { encodeBase64 } from "@std/encoding/base64";
+import type {
+  CreateLicenseRequestResponse,
+  FindInstancesResponse,
+} from "./types.ts";
 
 export class MailStoreAPIClient {
   private fetch: $Fetch;
@@ -15,12 +13,12 @@ export class MailStoreAPIClient {
       baseURL: `${baseURL}/api`,
       headers: {
         "Content-Type": "application/x-www-form-urlencoded",
-        Authorization: `Basic ${Buffer.from(`${username}:${password}`).toString("base64")}`,
+        Authorization: `Basic ${encodeBase64(`${username}:${password}`)}`,
       },
     });
   }
 
-  async findInstances(instanceFilter: string) {
+  async findInstances(instanceFilter: string): Promise<FindInstancesResponse> {
     const res = await this.fetch<FindInstancesResponse>("invoke/GetInstances", {
       method: "POST",
       body: new URLSearchParams({
@@ -31,7 +29,7 @@ export class MailStoreAPIClient {
     return res;
   }
 
-  async createLicenseRequest() {
+  async createLicenseRequest(): Promise<CreateLicenseRequestResponse> {
     const res = await this.fetch<CreateLicenseRequestResponse>(
       "invoke/CreateLicenseRequest",
       {

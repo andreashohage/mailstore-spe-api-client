@@ -5,7 +5,7 @@ import type {
   FindInstancesResponse,
 } from "./types.ts";
 
-export class MailStoreAPIClient {
+export class MailStoreSPEApiClient {
   private fetch: $Fetch;
 
   constructor(baseURL: string, username: string, password: string) {

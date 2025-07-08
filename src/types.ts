@@ -85,3 +85,23 @@ export type GetFolderStatisticsResponse = {
   logOutput: null;
   result: FolderStatistics[];
 };
+
+export type ChildFolder = {
+  name: string;
+  fullName: string;
+  hasChildFolders: boolean;
+};
+
+export type GetChildFoldersResponse = {
+  error: null;
+  token: null;
+  statusVersion: number;
+  statusCode: "succeeded";
+  percentProgress: null;
+  statusText: null;
+  logOutput: null;
+  result: {
+    hasChildFolders: boolean;
+    childFolders: ChildFolder[];
+  };
+};

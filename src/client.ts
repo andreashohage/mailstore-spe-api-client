@@ -2,6 +2,7 @@ import { type $Fetch, ofetch } from "ofetch";
 import { encodeBase64 } from "@std/encoding/base64";
 import type {
   CreateLicenseRequestResponse,
+  GetChildFoldersResponse,
   GetFolderStatisticsResponse,
   GetInstancesResponse,
   GetInstanceStatisticsResponse,
@@ -63,6 +64,20 @@ export class MailStoreSPEApiClient {
   ): Promise<GetFolderStatisticsResponse> {
     const res = await this.fetch<GetFolderStatisticsResponse>(
       "invoke/GetFolderStatistics",
+      {
+        method: "POST",
+        body: new URLSearchParams({
+          instanceID,
+        }),
+      }
+    );
+
+    return res;
+  }
+
+  async getChildFolders(instanceID: string): Promise<GetChildFoldersResponse> {
+    const res = await this.fetch<GetChildFoldersResponse>(
+      "invoke/GetChildFolders",
       {
         method: "POST",
         body: new URLSearchParams({

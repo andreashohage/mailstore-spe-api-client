@@ -20,7 +20,7 @@ export class MailStoreSPEApiClient {
     });
   }
 
-  async findInstances(instanceFilter: string): Promise<GetInstancesResponse> {
+  async getInstances(instanceFilter: string): Promise<GetInstancesResponse> {
     const res = await this.fetch<GetInstancesResponse>("invoke/GetInstances", {
       method: "POST",
       body: new URLSearchParams({

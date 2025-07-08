@@ -1,4 +1,4 @@
-export type FindInstancesResponse = {
+export type GetInstancesResponse = {
   error: null;
   token: null;
   statusVersion: number;
@@ -46,4 +46,42 @@ export type InstanceData = {
   id: string;
   usedLicenseCount: number;
   activeUserCount: number;
+};
+
+export type FindArchivesResponse = {};
+
+export type InstanceStatistics = {
+  totalSizeMB: number;
+  databaseFileSizeMB: number;
+  contentFileSizeMB: number;
+  indexFileSizeMB: number;
+  numberOfMessages: number;
+};
+
+export type GetInstanceStatisticsResponse = {
+  error: null;
+  token: null;
+  statusVersion: number;
+  statusCode: "succeeded" | "running";
+  percentProgress: null;
+  statusText: null;
+  logOutput: null;
+  result: InstanceStatistics;
+};
+
+export type FolderStatistics = {
+  folder: string;
+  count: number;
+  size: number;
+};
+
+export type GetFolderStatisticsResponse = {
+  error: null;
+  token: null;
+  statusVersion: number;
+  statusCode: "succeeded" | "running";
+  percentProgress: null;
+  statusText: null;
+  logOutput: null;
+  result: FolderStatistics[];
 };

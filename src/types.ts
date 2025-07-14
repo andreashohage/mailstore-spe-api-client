@@ -31,6 +31,12 @@ export type CreateLicenseRequestResponse = {
   result: LicenseRequest;
 };
 
+export type InstanceData = {
+  id: string;
+  usedLicenseCount: number;
+  activeUserCount: number;
+};
+
 export type LicenseRequest = {
   productKey: string;
   productVersion: string;
@@ -41,14 +47,6 @@ export type LicenseRequest = {
   configuredClientAccessServers: number;
   instanceData: InstanceData[];
 };
-
-export type InstanceData = {
-  id: string;
-  usedLicenseCount: number;
-  activeUserCount: number;
-};
-
-export type FindArchivesResponse = {};
 
 export type InstanceStatistics = {
   totalSizeMB: number;

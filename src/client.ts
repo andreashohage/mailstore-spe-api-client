@@ -21,7 +21,9 @@ export class MailStoreSPEApiClient {
     });
   }
 
-  async getInstances(instanceFilter: string): Promise<GetInstancesResponse> {
+  async getInstances(
+    instanceFilter: string = "*"
+  ): Promise<GetInstancesResponse> {
     const res = await this.fetch<GetInstancesResponse>("invoke/GetInstances", {
       method: "POST",
       body: new URLSearchParams({
@@ -41,6 +43,22 @@ export class MailStoreSPEApiClient {
     );
 
     return res;
+  }
+
+  async createLicenseRequestAndWait() {
+    let result,
+      { statusCode } = await this.createLicenseRequest();
+
+    while (statusCode === "running") {
+      setTimeout(async () => {
+        const res = await this.createLicenseRequest();
+
+        statusCode = res.statusCode;
+        result = res;
+      }, 1000);
+    }
+
+    return result;
   }
 
   async getInstanceStatistics(

@@ -45,15 +45,13 @@ export class MailStoreSPEApiClient {
     return res;
   }
 
-  async createLicenseRequestAndWait() {
-    let result,
-      { statusCode } = await this.createLicenseRequest();
+  async createLicenseRequestAndWait(): Promise<CreateLicenseRequestResponse> {
+    let result = await this.createLicenseRequest();
 
-    while (statusCode === "running") {
+    while (result.statusCode === "running") {
       setTimeout(async () => {
         const res = await this.createLicenseRequest();
 
-        statusCode = res.statusCode;
         result = res;
       }, 1000);
     }

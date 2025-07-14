@@ -94,7 +94,7 @@ export type GetChildFoldersResponse = {
   error: null;
   token: null;
   statusVersion: number;
-  statusCode: "succeeded";
+  statusCode: "succeeded" | "running";
   percentProgress: null;
   statusText: null;
   logOutput: null;

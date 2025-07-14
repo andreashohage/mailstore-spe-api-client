@@ -104,4 +104,20 @@ export class MailStoreSPEApiClient {
 
     return res;
   }
+
+  async getChildFoldersAndWait(
+    instanceID: string
+  ): Promise<GetChildFoldersResponse> {
+    let result = await this.getChildFolders(instanceID);
+
+    while (result.statusCode === "running") {
+      setTimeout(async () => {
+        const res = await this.getChildFolders(instanceID);
+
+        result = res;
+      }, 1000);
+    }
+
+    return result;
+  }
 }

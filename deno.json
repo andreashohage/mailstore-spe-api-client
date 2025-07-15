@@ -1,7 +1,9 @@
 {
   "name": "@quantumdream/mailstore-spe-api-client",
-  "version": "0.7.0",
-  "exports": "./src/mod.ts",
+  "version": "0.7.1",
+  "exports": {
+    ".": "./src/mod.ts"
+  },
   "tasks": {
     "dev": "deno test --watch"
   },

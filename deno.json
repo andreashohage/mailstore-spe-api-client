@@ -1,6 +1,6 @@
 {
   "name": "@quantumdream/mailstore-spe-api-client",
-  "version": "0.7.2",
+  "version": "0.7.3",
   "exports": {
     ".": "./src/mod.ts"
   },

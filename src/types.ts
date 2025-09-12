@@ -1,13 +1,27 @@
-export type GetInstancesResponse = {
-  error: null;
-  token: null;
-  statusVersion: number;
-  statusCode: "succeeded";
-  percentProgress: null;
-  statusText: null;
-  logOutput: null;
-  result: Instance[];
+export type Error = {
+  message: string;
+  details: string;
 };
+
+export type BaseResponse<T> = {
+  error: null | Error;
+  token: null | string;
+  statusVersion: number;
+  statusCode: "succeeded" | "running" | "failed";
+  percentProgress: null | number;
+  statusText: null | string;
+  logOutput: null | string;
+  result: null | T;
+};
+
+export type GetInstancesResponse = BaseResponse<Instance[]>;
+export type CreateLicenseRequestResponse = BaseResponse<LicenseRequest>;
+export type GetInstanceStatisticsResponse = BaseResponse<InstanceStatistics>;
+export type GetFolderStatisticsResponse = BaseResponse<FolderStatistics[]>;
+export type GetChildFoldersResponse = BaseResponse<{
+  hasChildFolders: boolean;
+  childFolders: ChildFolder[];
+}>;
 
 export type Instance = {
   instanceID: string;
@@ -18,17 +32,6 @@ export type Instance = {
   processID: number;
   status: string;
   startStopError: null;
-};
-
-export type CreateLicenseRequestResponse = {
-  error: null;
-  token: null;
-  statusVersion: number;
-  statusCode: "succeeded" | "running";
-  percentProgress: null;
-  statusText: null;
-  logOutput: null;
-  result: LicenseRequest;
 };
 
 export type InstanceData = {
@@ -56,50 +59,14 @@ export type InstanceStatistics = {
   numberOfMessages: number;
 };
 
-export type GetInstanceStatisticsResponse = {
-  error: null;
-  token: null;
-  statusVersion: number;
-  statusCode: "succeeded" | "running";
-  percentProgress: null;
-  statusText: null;
-  logOutput: null;
-  result: InstanceStatistics;
-};
-
 export type FolderStatistics = {
   folder: string;
   count: number;
   size: number;
 };
 
-export type GetFolderStatisticsResponse = {
-  error: null;
-  token: null;
-  statusVersion: number;
-  statusCode: "succeeded" | "running";
-  percentProgress: null;
-  statusText: null;
-  logOutput: null;
-  result: FolderStatistics[];
-};
-
 export type ChildFolder = {
   name: string;
   fullName: string;
   hasChildFolders: boolean;
-};
-
-export type GetChildFoldersResponse = {
-  error: null;
-  token: null;
-  statusVersion: number;
-  statusCode: "succeeded" | "running";
-  percentProgress: null;
-  statusText: null;
-  logOutput: null;
-  result: {
-    hasChildFolders: boolean;
-    childFolders: ChildFolder[];
-  };
 };
